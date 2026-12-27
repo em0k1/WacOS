@@ -1688,3 +1688,5 @@
 { L"O Windows não deixou bloquear a tela. Este computador continua desbloqueado.", L"Windows에서 화면 잠금을 허용하지 않았습니다. 이 컴퓨터는 아직 잠겨 있지 않습니다." },
 { L"A tela não foi bloqueada", L"화면이 잠기지 않았습니다" },
 { L"Não consegui bloquear a tela", L"화면을 잠글 수 없었습니다" },
+
+{ L"Mostrar ícones no menu do sistema", L"시스템 메뉴 아이콘 표시" },

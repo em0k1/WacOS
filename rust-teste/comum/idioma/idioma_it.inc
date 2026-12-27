@@ -1688,3 +1688,5 @@
 { L"O Windows não deixou bloquear a tela. Este computador continua desbloqueado.", L"Windows non ha consentito di bloccare lo schermo. Questo computer è ancora sbloccato." },
 { L"A tela não foi bloqueada", L"Lo schermo non è stato bloccato" },
 { L"Não consegui bloquear a tela", L"Non sono riuscito a bloccare lo schermo" },
+
+{ L"Mostrar ícones no menu do sistema", L"Mostra icone nel menu di sistema" },

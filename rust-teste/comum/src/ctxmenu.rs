@@ -3015,7 +3015,9 @@ pub unsafe fn draw_on(rt: &ID2D1RenderTarget, x: f32, y: f32, items: &[Item], da
     ensure_init();
     let mut m = to_mitems(items);
     let mut l = Level { items: &mut m, hover, open_child: -1, dot_hover: -1, scale: sc, comp: true, ..Default::default() };
+    let old_plain = std::mem::replace(PLAIN.get(), std::mem::take(PLAIN_NEXT.get()));
     let (ww, yy) = layout(&mut l, sc, None);
+    *PLAIN.get() = old_plain;
     l.mw = ww.ceil();
     l.mh = (yy + pad_y() * sc).ceil();
     let mut old = mat::ident();

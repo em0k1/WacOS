@@ -3480,3 +3480,5 @@
 { L"O Windows não deixou bloquear a tela. Este computador continua desbloqueado.", L"Windows nedovolil zamknúť obrazovku. Tento počítač zostáva odomknutý." },
 { L"A tela não foi bloqueada", L"Obrazovka nebola zamknutá" },
 { L"Não consegui bloquear a tela", L"Nepodarilo sa mi zamknúť obrazovku" },
+
+{ L"Mostrar ícones no menu do sistema", L"Zobraziť ikony v systémovej ponuke" },

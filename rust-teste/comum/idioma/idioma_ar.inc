@@ -1931,3 +1931,5 @@
 { L"O Windows não deixou bloquear a tela. Este computador continua desbloqueado.", L"لم يسمح Windows بقفل الشاشة. لا يزال هذا الكمبيوتر غير مقفل." },
 { L"A tela não foi bloqueada", L"لم يتم قفل الشاشة" },
 { L"Não consegui bloquear a tela", L"لم أتمكن من قفل الشاشة" },
+
+{ L"Mostrar ícones no menu do sistema", L"إظهار أيقونات قائمة النظام" },

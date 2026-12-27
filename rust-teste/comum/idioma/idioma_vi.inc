@@ -1628,3 +1628,5 @@
 { L"O Windows não deixou bloquear a tela. Este computador continua desbloqueado.", L"Windows không cho phép khóa màn hình. Máy tính này vẫn chưa bị khóa." },
 { L"A tela não foi bloqueada", L"Màn hình chưa được khóa" },
 { L"Não consegui bloquear a tela", L"Tôi không thể khóa màn hình" },
+
+{ L"Mostrar ícones no menu do sistema", L"Hiển thị biểu tượng trong menu hệ thống" },

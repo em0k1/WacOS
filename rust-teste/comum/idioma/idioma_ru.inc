@@ -1692,3 +1692,5 @@
 { L"O Windows não deixou bloquear a tela. Este computador continua desbloqueado.", L"Windows не разрешила заблокировать экран. Этот компьютер по-прежнему разблокирован." },
 { L"A tela não foi bloqueada", L"Экран не заблокирован" },
 { L"Não consegui bloquear a tela", L"Не удалось заблокировать экран" },
+
+{ L"Mostrar ícones no menu do sistema", L"Показывать значки в системном меню" },

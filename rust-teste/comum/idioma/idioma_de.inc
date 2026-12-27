@@ -1688,3 +1688,5 @@
 { L"O Windows não deixou bloquear a tela. Este computador continua desbloqueado.", L"Windows hat das Sperren des Bildschirms nicht zugelassen. Dieser Computer ist weiterhin entsperrt." },
 { L"A tela não foi bloqueada", L"Der Bildschirm wurde nicht gesperrt" },
 { L"Não consegui bloquear a tela", L"Ich konnte den Bildschirm nicht sperren" },
+
+{ L"Mostrar ícones no menu do sistema", L"Symbole im Systemmenü anzeigen" },

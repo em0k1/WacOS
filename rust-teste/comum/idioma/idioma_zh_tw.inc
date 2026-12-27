@@ -3767,3 +3767,5 @@
 { L"O Windows não deixou bloquear a tela. Este computador continua desbloqueado.", L"Windows 不允許鎖定螢幕。這台電腦仍未鎖定。" },
 { L"A tela não foi bloqueada", L"螢幕未鎖定" },
 { L"Não consegui bloquear a tela", L"我無法鎖定螢幕" },
+
+{ L"Mostrar ícones no menu do sistema", L"顯示系統選單圖像" },

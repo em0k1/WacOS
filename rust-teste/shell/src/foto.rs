@@ -153,6 +153,14 @@ pub fn rodar(out: &str, args: &[String]) -> Result<()> {
             crate::sobre::foto(w, h);
         } else if nome == "novidades" {
             crate::novidades::foto(w, h, extra.parse::<usize>().unwrap_or(1).max(1) - 1); // --painel=novidades:<1..7>
+        } else if nome == "menu-sistema" {
+            let k = ui::foto_scale();
+            let mut s = ui::GpuSurface { foto_pos: (12.0 * k, 32.0 * k), ..Default::default() };
+            if let Some(dc) = ui::gpu_begin(&mut s, (540.0 * k) as i32, (560.0 * k) as i32, k) {
+                let itens = crate::menubar::logo_menu();
+                unsafe { comum::ctxmenu::draw_on(&dc.cast().unwrap(), 0.0, 0.0, &itens, ui::dark(), -1, 1.0) };
+                ui::gpu_end(&mut s);
+            }
         } else if nome == "menucontexto" {
             // o menu de contexto do Mac (comum::ctxmenu, o mesmo dos apps), com itens como os da mesa
             use comum::ctxmenu::{Dot, Item};

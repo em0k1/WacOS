@@ -2237,3 +2237,5 @@
 { L"O Windows não deixou bloquear a tela. Este computador continua desbloqueado.", L"Windows ekranın kilitlenmesine izin vermedi. Bu bilgisayarın kilidi hâlâ açık." },
 { L"A tela não foi bloqueada", L"Ekran kilitlenmedi" },
 { L"Não consegui bloquear a tela", L"Ekranı kilitleyemedim" },
+
+{ L"Mostrar ícones no menu do sistema", L"Sistem menüsü simgelerini göster" },

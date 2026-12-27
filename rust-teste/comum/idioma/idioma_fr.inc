@@ -1688,3 +1688,5 @@
 { L"O Windows não deixou bloquear a tela. Este computador continua desbloqueado.", L"Windows n’a pas permis de verrouiller l’écran. Cet ordinateur est toujours déverrouillé." },
 { L"A tela não foi bloqueada", L"L’écran n’a pas été verrouillé" },
 { L"Não consegui bloquear a tela", L"Je n’ai pas pu verrouiller l’écran" },
+
+{ L"Mostrar ícones no menu do sistema", L"Afficher les icônes du menu système" },

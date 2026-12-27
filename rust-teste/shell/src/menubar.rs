@@ -2940,8 +2940,40 @@ pub fn known_folder(id: &GUID) -> String {
         }
     }
 }
-fn logo_menu() -> Vec<Item> {
-    let mut recent: Vec<Item> = recentes().iter().take(10).enumerate().map(|(k, f)| {
+// No menu do sistema a identidade do comando é estável em todos os idiomas.
+// O ID zero corresponde ao submenu de recentes (os separadores são ignorados).
+fn logo_icon(id: i32, enabled: bool) -> u16 {
+    if !enabled { return 0; }
+    match id {
+        100 => 0xE7F8, // Sobre
+        101 => 0xE713, // Ajustes
+        102 => 0xE719, // Loja
+        110 => 0xE789, // Novidades
+        0 => 0xE81C,   // Recentes
+        103 => 0xE711, // Forçar encerrar
+        104 => 0xE708, // Repousar
+        105 => 0xE777, // Reiniciar o PC
+        106 => 0xE7E8, // Desligar
+        107 => 0xE72E, // Bloquear
+        108 => 0xF3B1, // Encerrar sessão
+        111 => 0xE72C, // Reiniciar o WacOS
+        109 => 0xE73F, // Voltar ao Windows
+        _ => 0,
+    }
+}
+
+#[test]
+fn logo_icons_ignore_language() {
+    let ids = [100, 110, 101, 102, 0, 103, 104, 105, 106, 107, 108, 111, 109];
+    for id in ids {
+        assert_eq!(logo_icon(id, false), 0);
+        assert_ne!(logo_icon(id, true), 0);
+    }
+    assert_eq!(ids.map(|id| logo_icon(id, true)).into_iter().collect::<std::collections::HashSet<_>>().len(), 13);
+    assert_eq!(logo_icon(4000, true), 0);
+}
+pub(crate) fn logo_menu() -> Vec<Item> {
+    let mut recent: Vec<Item> = (if shell::foto() { Vec::new() } else { recentes() }).iter().take(10).enumerate().map(|(k, f)| {
         let n = f.rsplit('\\').next().unwrap_or("").trim_end_matches(".lnk").to_string();
         it(&n, 4000 + k as i32)
     }).collect();
@@ -2953,7 +2985,8 @@ fn logo_menu() -> Vec<Item> {
     unsafe {
         let _ = GetUserNameW(PWSTR(user.as_mut_ptr()), &mut n);
     }
-    vec![
+    let account = if shell::foto() { String::from("Alex") } else { from_w(&user) };
+    let mut items = vec![
         it(&tr("Sobre Este Mac"), 100),
         it(&tr("Novidades do WacOS"), 110),
         sep(),
@@ -2969,12 +3002,21 @@ fn logo_menu() -> Vec<Item> {
         it(&tr("Desligar…"), 106),
         sep(),
         it(&tr("Bloquear Tela"), 107).shortcut("Win+L"),
-        it(&format!("{}{}{}", tr("Encerrar Sessão de "), from_w(&user), if idioma::current() == idioma::ZHTW { "⋯" } else { "…" }), 108), // zh-TW: 登出 - User⋯
+        it(&format!("{}{}{}", tr("Encerrar Sessão de "), account, if idioma::current() == idioma::ZHTW { "⋯" } else { "…" }), 108), // zh-TW: 登出 - User⋯
         sep(),
         // reinicia só o WacOS (barra, Dock, mesa, vidro), não o PC: o mesmo "ShellReiniciar" do Ajustes e da atualização
         it(&tr("Reiniciar o WacOS"), 111),
         it(&tr("Sair do Shell (voltar à barra do Windows)"), 109),
-    ]
+    ];
+    let enabled = shell::setting("menu_sistema_icones", "1") == "1";
+    for item in &mut items {
+        if !item.separator {
+            item.icon = logo_icon(item.id, enabled);
+        }
+    }
+    // Sem inferência por texto: ligado mostra todos, desligado não recria nenhum.
+    ctxmenu::plain_next();
+    items
 }
 fn app_menu(a: Option<&App>) -> Vec<Item> {
     let n = a.map(|a| a.name.clone()).unwrap_or_else(|| s().app_name.clone());

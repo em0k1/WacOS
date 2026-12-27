@@ -1688,3 +1688,5 @@
 { L"O Windows não deixou bloquear a tela. Este computador continua desbloqueado.", L"System Windows nie pozwolił zablokować ekranu. Ten komputer nadal jest odblokowany." },
 { L"A tela não foi bloqueada", L"Ekran nie został zablokowany" },
 { L"Não consegui bloquear a tela", L"Nie udało mi się zablokować ekranu" },
+
+{ L"Mostrar ícones no menu do sistema", L"Pokaż ikony w menu systemowym" },
